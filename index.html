@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#b5163b">
+  <title>Happy Birthday, My Angry Bird ❤️</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>❤️</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600&family=Parisienne&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient" aria-hidden="true">
+    <div class="orb orb-one"></div>
+    <div class="orb orb-two"></div>
+  </div>
+  <div id="hearts-layer" class="effects-layer" aria-hidden="true"></div>
+  <div id="petals-layer" class="effects-layer" aria-hidden="true"></div>
+  <div id="confetti-layer" class="effects-layer" aria-hidden="true"></div>
+
+  <button class="music-control" id="music-control" type="button" aria-label="Play background music" aria-pressed="false">
+    <span class="music-icon" aria-hidden="true">♫</span>
+    <span class="music-label">Music</span>
+  </button>
+  <audio id="birthday-music" loop preload="metadata">
+    <source src="assets/music/birthday-music.mp3" type="audio/mpeg">
+  </audio>
+
+  <main class="experience" id="experience">
+    <section class="screen welcome active" id="welcome" aria-labelledby="welcome-title">
+      <div class="welcome-card glass-card">
+        <p class="eyebrow">A little surprise</p>
+        <h1 id="welcome-title">For Someone <span>Special</span> ❤️</h1>
+        <div class="gift-wrap" aria-label="A beautiful animated gift box">
+          <div class="gift-shadow"></div>
+          <div class="gift-box">
+            <div class="gift-lid"><span></span></div>
+            <div class="gift-ribbon ribbon-vertical"></div>
+            <div class="gift-ribbon ribbon-horizontal"></div>
+          </div>
+          <div class="bow">
+            <i class="bow-left"></i>
+            <i class="bow-right"></i>
+            <i class="bow-knot"></i>
+          </div>
+          <span class="spark spark-one">✦</span>
+          <span class="spark spark-two">✦</span>
+        </div>
+        <p class="welcome-line">Hey, My Angry Bird! <span>🐥</span></p>
+        <p class="welcome-subline">Today is all about you...</p>
+        <button class="primary-button" id="open-surprise" type="button">
+          <span>Open Your Surprise</span><b aria-hidden="true">🎁</b>
+        </button>
+      </div>
+    </section>
+
+    <section class="screen celebration" id="celebration" aria-labelledby="birthday-title">
+      <div class="decor decor-left" aria-hidden="true">❦</div>
+      <div class="decor decor-right" aria-hidden="true">❦</div>
+      <div class="celebration-content glass-card">
+        <p class="eyebrow">25 December • A day made for you</p>
+        <h2 id="birthday-title">Happy Birthday, <em>My Love!</em> <span>❤️</span></h2>
+
+        <div class="cake-scene" aria-label="A decorated birthday cake with glowing candles">
+          <div class="cake-glow"></div>
+          <div class="candles">
+            <div class="candle"><i class="flame"></i></div>
+            <div class="candle"><i class="flame"></i></div>
+            <div class="candle"><i class="flame"></i></div>
+          </div>
+          <div class="cake">
+            <div class="icing"><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="cake-body"><span>Happy Birthday</span></div>
+            <div class="cake-base"></div>
+          </div>
+          <div class="plate"></div>
+        </div>
+
+        <button class="wish-button" id="make-wish" type="button">
+          <span>Make a Wish</span><b aria-hidden="true">✨</b>
+        </button>
+        <p class="wish-message" id="wish-message" role="status" aria-live="polite"></p>
+        <button class="next-button" id="to-letter" type="button">Read my letter <span>→</span></button>
+      </div>
+    </section>
+
+    <section class="screen letter" id="letter" aria-labelledby="letter-title">
+      <div class="letter-shell">
+        <div class="letter-ribbon" aria-hidden="true"></div>
+        <article class="letter-card glass-card">
+          <p class="letter-kicker">A note from my heart</p>
+          <h2 id="letter-title">For My Kukkapilla</h2>
+          <div class="letter-copy" id="letter-copy" aria-live="polite"></div>
+          <button class="next-button" id="to-memories" type="button">Our little memories <span>→</span></button>
+        </article>
+      </div>
+    </section>
+
+    <section class="screen memories" id="memories" aria-labelledby="memories-title">
+      <div class="memories-header">
+        <p class="eyebrow">Moments that feel like magic</p>
+        <h2 id="memories-title">Our Little <em>Memories</em></h2>
+        <p>Little moments, beautifully kept.</p>
+      </div>
+      <div class="gallery">
+        <figure class="memory-card memory-one" data-placeholder>
+          <div class="photo-placeholder" aria-label="Placeholder for your first photograph">
+            <span>01</span><b>Our first memory</b>
+          </div>
+          <figcaption>First Memory</figcaption>
+        </figure>
+        <figure class="memory-card memory-two" data-placeholder>
+          <div class="photo-placeholder" aria-label="Placeholder for a favourite photograph">
+            <span>02</span><b>My favourite smile</b>
+          </div>
+          <figcaption>Your Beautiful Smile</figcaption>
+        </figure>
+        <figure class="memory-card memory-three" data-placeholder>
+          <div class="photo-placeholder" aria-label="Placeholder for a special photograph">
+            <span>03</span><b>One of many adventures</b>
+          </div>
+          <figcaption>Our Adventures</figcaption>
+        </figure>
+        <figure class="memory-card memory-four" data-placeholder>
+          <div class="photo-placeholder" aria-label="Placeholder for a cherished photograph">
+            <span>04</span><b>Always a favourite</b>
+          </div>
+          <figcaption>Forever Favourite</figcaption>
+        </figure>
+      </div>
+      <button class="next-button" id="to-secret" type="button">One last surprise <span>💌</span></button>
+    </section>
+
+    <section class="screen secret" id="secret" aria-labelledby="secret-title">
+      <div class="secret-heading">
+        <p class="eyebrow">Keep this close to your heart</p>
+        <h2 id="secret-title">One Last Surprise <span>💌</span></h2>
+      </div>
+      <button class="envelope-wrap" id="open-envelope" type="button" aria-label="Open the secret envelope" aria-expanded="false">
+        <span class="envelope-shadow"></span>
+        <span class="envelope">
+          <span class="envelope-back"></span>
+          <span class="letter-peek">
+            <b>For you,<br>always ❤️</b>
+          </span>
+          <span class="envelope-flap"></span>
+          <span class="envelope-front"></span>
+          <span class="wax-seal"><i>♥</i></span>
+        </span>
+      </button>
+      <article class="secret-message" id="secret-message" role="status" aria-live="polite">
+        <p>Among all the beautiful things in this world, you will always be my favourite.</p>
+        <p>Happy Birthday, my Kukkapilla!</p>
+        <p class="signature">Forever yours,<br><strong>Nani ❤️</strong></p>
+      </article>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
