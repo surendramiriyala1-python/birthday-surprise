@@ -339,6 +339,13 @@ button, [role="button"] { -webkit-tap-highlight-color: transparent; }
   box-shadow:0 20px 40px rgba(120,40,58,.14);
   transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s;
 }
+.memory-polaroid {
+  padding:10px 10px 48px;
+  border:0;
+  border-radius:4px;
+  background:#fff;
+  animation:polaroidGlow 4.5s ease-in-out infinite;
+}
 .memory-card:nth-child(even){transform:translateY(18px) rotate(1deg)}
 .memory-card:nth-child(odd){transform:rotate(-1deg)}
 .memory-card:hover { z-index:2; transform:translateY(-10px) scale(1.025) rotate(0); box-shadow:0 28px 50px rgba(120,40,58,.22); }
@@ -359,6 +366,9 @@ button, [role="button"] { -webkit-tap-highlight-color: transparent; }
 .photo-placeholder b { position:absolute; bottom:24px; max-width:180px; font-family:"Cormorant Garamond",serif; font-size:1.05rem; }
 .memory-card img { width:100%; height:100%; object-fit:cover; transition:transform .7s ease; }
 .memory-card:hover img { transform:scale(1.06); }
+.memory-polaroid img { object-fit:contain; background:#fff8f6; }
+.memory-polaroid:hover img { transform:none; }
+.memory-polaroid:hover { animation-play-state:paused; }
 .memory-card figcaption {
   position:absolute; z-index:3; left:12px; right:12px; bottom:12px;
   padding:10px 8px; border-radius:8px;
@@ -368,6 +378,13 @@ button, [role="button"] { -webkit-tap-highlight-color: transparent; }
   opacity:0; transform:translateY(10px); transition:.35s;
 }
 .memory-card:hover figcaption { opacity:1; transform:translateY(0); }
+.memory-polaroid figcaption {
+  left:6px; right:6px; bottom:9px;
+  padding:2px 0;
+  color:var(--wine); background:transparent;
+  font-family:"Parisienne",cursive; font-size:1.15rem;
+  opacity:1; transform:none;
+}
 .memories > .next-button { margin-top:32px; }
 
 .secret {
@@ -419,7 +436,35 @@ button, [role="button"] { -webkit-tap-highlight-color: transparent; }
   opacity:0;
   transition:max-height .8s .65s ease,opacity .6s .8s,padding .8s .65s,margin .8s .65s;
 }
-.secret-message.visible { max-height:310px; margin:-36px 0 0; padding:24px 26px; opacity:1; }
+.secret-message.visible { max-height:620px; margin:-36px 0 0; padding:24px 26px; opacity:1; }
+.final-photo-wrap {
+  position:relative;
+  width:min(250px,72vw);
+  margin:0 auto 18px;
+  padding:6px;
+  border:1px solid rgba(255,255,255,.9);
+  border-radius:18px;
+  background:rgba(255,255,255,.62);
+  box-shadow:0 0 22px rgba(181,22,59,.18),0 12px 30px rgba(143,18,49,.16);
+  animation:photoGlow 3.8s ease-in-out infinite;
+}
+.final-photo-wrap img {
+  display:block;
+  width:100%;
+  max-height:250px;
+  border-radius:12px;
+  object-fit:contain;
+}
+.photo-heart {
+  position:absolute;
+  z-index:2;
+  color:var(--red);
+  text-shadow:0 2px 8px rgba(181,22,59,.3);
+  animation:photoHeartFloat 3s ease-in-out infinite;
+}
+.photo-heart-one { top:10%; left:-13px; font-size:1.2rem; }
+.photo-heart-two { top:43%; right:-15px; font-size:1.45rem; animation-delay:-1s; }
+.photo-heart-three { right:7%; bottom:-12px; font-size:1rem; animation-delay:-2s; }
 .secret-message p { margin:6px 0; font-family:"Cormorant Garamond",serif; font-size:clamp(1.15rem,3vw,1.45rem); line-height:1.45; }
 .secret-message .signature { margin-top:14px; color:var(--wine); }
 .signature strong { font-family:"Parisienne",cursive; font-size:1.8rem; }
@@ -436,6 +481,9 @@ button, [role="button"] { -webkit-tap-highlight-color: transparent; }
 @keyframes sparkle { 50%{transform:scale(1.7) rotate(20deg);opacity:.35} }
 @keyframes flameDance { from{transform:translateX(-50%) rotate(-4deg) scale(.95)} to{transform:translateX(-50%) rotate(5deg) scale(1.05)} }
 @keyframes blink { 50%{opacity:0} }
+@keyframes polaroidGlow { 0%,100%{filter:drop-shadow(0 0 0 rgba(181,22,59,0))} 50%{filter:drop-shadow(0 0 7px rgba(181,22,59,.18))} }
+@keyframes photoGlow { 0%,100%{box-shadow:0 0 18px rgba(181,22,59,.14),0 12px 30px rgba(143,18,49,.14)} 50%{box-shadow:0 0 30px rgba(181,22,59,.3),0 12px 30px rgba(143,18,49,.18)} }
+@keyframes photoHeartFloat { 0%,100%{transform:translateY(0) scale(.94);opacity:.72} 50%{transform:translateY(-7px) scale(1.08);opacity:1} }
 
 @media (max-width: 760px) {
   .welcome { padding:12px; }
@@ -455,12 +503,15 @@ button, [role="button"] { -webkit-tap-highlight-color: transparent; }
   .memory-card:nth-child(even){transform:rotate(1deg)}
   .memory-card:nth-child(odd){transform:rotate(-1deg)}
   .memory-card figcaption { display:none; }
+  .memory-polaroid figcaption { display:block; font-size:1rem; }
   .memories > .next-button { margin-top:22px; }
   .music-label { display:none; }
   .music-control { width:46px; padding:0; justify-content:center; right:12px; bottom:12px; }
   .secret { padding:24px 12px; }
   .envelope-wrap { height:270px; }
-  .secret-message.visible { margin:-28px 0 0; }
+  .secret-message.visible { max-height:560px; margin:-28px 0 0; }
+  .final-photo-wrap { width:min(210px,68vw); margin-bottom:12px; }
+  .final-photo-wrap img { max-height:190px; }
   .decor { display:none; }
 }
 
